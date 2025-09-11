@@ -52,11 +52,11 @@ kiwisolver==1.0.1
 loguru==0.5.3
 Markdown==3.3.3
 MarkupSafe==1.1.1
-matplotlib==3.0.0
+matplotlib>=3.0.1
 mistune==0.8.3
-mkl-fft==1.3.1
-mkl-random==1.2.2
-mkl-service==2.4.0
+# mkl-fft==1.3.1
+# mkl-random==1.2.2
+# mkl-service==2.4.0
 msgpack==1.0.0
 msgpack-numpy==0.4.7.1
 multimethod==1.4
@@ -87,7 +87,7 @@ pyparsing==2.2.2
 PySocks==1.6.7
 python-dateutil==2.8.0
 python-gflags==3.1.2
-PyWavelets==1.0.1
+PyWavelets>=1.1.1
 PyYAML
 pyzmq==17.1.2
 qtconsole==4.4.2
@@ -96,25 +96,25 @@ requests-oauthlib==1.3.0
 rsa==3.4.2
 ruamel.yaml
 s3transfer==0.1.13
-scikit-image==0.14.1
+scikit-image>=0.17.0
 scikit-learn==0.23.2
-scipy==1.5.4
+scipy>=1.8
 Send2Trash==1.5.0
 sklearn==0.0
 tabulate==0.8.7
 tensorboard==2.4.0
 tensorboard-plugin-wit==1.7.0
 tensorboardX==2.1
-tensorpack==0.10.1
+# tensorpack==0.10.1  # May cause conflicts
 termcolor==1.1.0
 terminado==0.8.1
 testpath==0.4.2
 thop==0.0.31.post2005241907
 threadpoolctl==2.1.0
 toolz==0.9.0
-torch==1.8.1
+# torch==1.8.1  # Already available in base image
 torchpack==0.2.2
-torchvision==0.2.1
+# torchvision==0.2.1  # Already available in base image
 tornado==5.1
 tqdm==4.53.0
 traitlets==4.3.2

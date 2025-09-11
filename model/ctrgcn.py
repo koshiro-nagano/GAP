@@ -168,6 +168,9 @@ class CTRGC(nn.Module):
         if in_channels == 3 or in_channels == 9:
             self.rel_channels = 8
             self.mid_channels = 16
+        elif in_channels == 4:
+            self.rel_channels = 8
+            self.mid_channels = 16
         else:
             self.rel_channels = in_channels // rel_reduction
             self.mid_channels = in_channels // mid_reduction

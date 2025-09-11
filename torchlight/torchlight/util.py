@@ -13,7 +13,22 @@ import torch
 import torch.nn as nn
 import torch.optim as optim
 from torch.autograd import Variable
-from torchpack.runner.hooks import PaviLogger
+import warnings
+try:
+    # torchpack 0.2.x layout
+    from torchpack.runner.hooks import PaviLogger  # type: ignore
+except Exception:  # pragma: no cover
+    warnings.warn(
+        'torchpack.runner.hooks.PaviLogger not found. Falling back to a no-op logger. '
+        'Install torchpack==0.2.2 or adapt logging if needed.', RuntimeWarning
+    )
+    class PaviLogger:  # type: ignore
+        def __init__(self, *args, **kwargs):
+            pass
+        def connect(self, *args, **kwargs):
+            pass
+        def log(self, *args, **kwargs):
+            pass
 
 
 class IO():
@@ -83,7 +98,7 @@ class IO():
                 if name in weights.keys():
                     param.requires_grad = False
                     self.print_log(f'Fix weights [{name}].')
-        
+
         return model
 
     def save_pkl(self, result, filename):

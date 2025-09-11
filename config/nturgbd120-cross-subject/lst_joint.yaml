@@ -1,10 +1,12 @@
 work_dir: ./work_dir/ntu120/xsub/lst_joint
 
 # feeder
-feeder: feeders.feeder_ntu.Feeder
+feeder: feeders.feeder_pkl.Feeder
+
 train_feeder_args:
-  data_path: data/ntu120/NTU120_CSub.npz
+  data_path: data/ntu120/ntu120_3danno.pkl
   split: train
+  protocol: xsub
   debug: False
   random_choose: False
   random_shift: False
@@ -17,8 +19,9 @@ train_feeder_args:
   bone: False
 
 test_feeder_args:
-  data_path: data/ntu120/NTU120_CSub.npz
+  data_path: data/ntu120/ntu120_3danno.pkl
   split: test
+  protocol: xsub
   window_size: 64
   p_interval: [0.95]
   vel: False
@@ -26,12 +29,13 @@ test_feeder_args:
   debug: False
 
 # model
-model: model.ctrgcn.Model
+model: model.ctrgcn.Model_lst_4part
 model_args:
   num_class: 120
   num_point: 25
   num_person: 2
   graph: graph.ntu_rgb_d.Graph
+  in_channels: 4
   k: 8
   head: ['ViT-B/32']
   graph_args:
